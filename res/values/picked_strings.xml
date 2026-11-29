@@ -663,5 +663,5 @@
     <string name="picked_dual_speaker_type_wired">Wired</string>
     <string name="picked_dual_speaker_type_hdmi">HDMI</string>
     <string name="picked_dual_speaker_type_other">Audio device</string>
-    <string name="picked_dual_speaker_footer">Works with any two simultaneous outputs (such as Phone speaker + Bluetooth, Bluetooth + USB, Phone speaker + USB, or Bluetooth A2DP + LE Audio). Note: standard Classic Bluetooth A2DP only streams to one Bluetooth device at a time.</string>
+    <string name="picked_dual_speaker_footer">Works with any two connected outputs — including two Bluetooth speakers (via dual-stream SBC split), Phone speaker + Bluetooth, Bluetooth + USB, Phone speaker + USB, wired, or HDMI. Use the delay sync slider if the two speakers have different latencies.</string>
 </resources>

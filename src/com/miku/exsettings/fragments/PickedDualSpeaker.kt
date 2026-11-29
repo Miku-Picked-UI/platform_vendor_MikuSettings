@@ -4,8 +4,16 @@
  */
 package com.miku.exsettings.fragments
 
+import android.bluetooth.BluetoothA2dp
+import android.bluetooth.BluetoothAdapter
+import android.bluetooth.BluetoothDevice
+import android.bluetooth.BluetoothManager
+import android.bluetooth.BluetoothProfile
+import android.content.BroadcastReceiver
 import android.content.ComponentName
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.database.ContentObserver
 import android.media.AudioDeviceCallback
 import android.media.AudioDeviceInfo
@@ -23,13 +31,16 @@ import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
 
 /**
- * [Miku-Picked UI] Dual speaker audio: play media simultaneously on two outputs in
- * Stereo (Left/Right) or Subwoofer + Mid-High (Linkwitz-Riley 4th-order crossover) mode,
- * with master AxionFx processing applied before the split.
+ * [Miku-Picked UI] Dual speaker audio: play media simultaneously on any two outputs
+ * (including two Classic Bluetooth A2DP speakers) in Stereo (Left/Right) or
+ * Subwoofer + Mid-High (Linkwitz-Riley 4th-order crossover) mode, with master AxionFx
+ * processing applied before the split.
  */
 class PickedDualSpeaker : SettingsPreferenceFragment() {
 
     private lateinit var audioManager: AudioManager
+    private var btAdapter: BluetoothAdapter? = null
+    private var a2dpProxy: BluetoothA2dp? = null
     private val mainHandler = Handler(Looper.getMainLooper())
 
     private lateinit var prefEnabled: TwoStatePreference
@@ -48,14 +59,36 @@ class PickedDualSpeaker : SettingsPreferenceFragment() {
         override fun onAudioDevicesRemoved(removed: Array<out AudioDeviceInfo>?) = refresh()
     }
 
+    private val btReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) = refresh()
+    }
+
     private val activeObserver = object : ContentObserver(mainHandler) {
         override fun onChange(selfChange: Boolean) = refresh()
+    }
+
+    private val a2dpListener = object : BluetoothProfile.ServiceListener {
+        override fun onServiceConnected(profile: Int, proxy: BluetoothProfile) {
+            if (profile == BluetoothProfile.A2DP && proxy is BluetoothA2dp) {
+                a2dpProxy = proxy
+                refresh()
+            }
+        }
+
+        override fun onServiceDisconnected(profile: Int) {
+            if (profile == BluetoothProfile.A2DP) {
+                a2dpProxy = null
+                refresh()
+            }
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         addPreferencesFromResource(R.xml.picked_dual_speaker)
         audioManager = requireContext().getSystemService(AudioManager::class.java)
+        btAdapter = requireContext().getSystemService(BluetoothManager::class.java)?.adapter
+            ?: BluetoothAdapter.getDefaultAdapter()
 
         prefEnabled = findPreference(KEY_ENABLED)!!
         prefStatus = findPreference("picked_dual_speaker_status")!!
@@ -83,7 +116,6 @@ class PickedDualSpeaker : SettingsPreferenceFragment() {
         prefDevA.setOnPreferenceChangeListener { _, v ->
             val picked = v as String
             if (picked.isNotEmpty() && picked == get(KEY_DEV_B)) {
-                // Swap automatically if user picks the same device as Speaker B.
                 put(KEY_DEV_B, get(KEY_DEV_A) ?: "")
             }
             put(KEY_DEV_A, picked)
@@ -122,6 +154,14 @@ class PickedDualSpeaker : SettingsPreferenceFragment() {
     override fun onResume() {
         super.onResume()
         audioManager.registerAudioDeviceCallback(deviceCallback, mainHandler)
+        runCatching {
+            btAdapter?.getProfileProxy(requireContext(), a2dpListener, BluetoothProfile.A2DP)
+        }
+        val filter = IntentFilter().apply {
+            addAction(BluetoothA2dp.ACTION_CONNECTION_STATE_CHANGED)
+            addAction(BluetoothAdapter.ACTION_STATE_CHANGED)
+        }
+        requireContext().registerReceiver(btReceiver, filter)
         requireContext().contentResolver.registerContentObserver(
             Settings.System.getUriFor(KEY_ACTIVE),
             false,
@@ -134,8 +174,15 @@ class PickedDualSpeaker : SettingsPreferenceFragment() {
     override fun onPause() {
         super.onPause()
         audioManager.unregisterAudioDeviceCallback(deviceCallback)
+        runCatching { requireContext().unregisterReceiver(btReceiver) }
+        a2dpProxy?.let { proxy ->
+            runCatching { btAdapter?.closeProfileProxy(BluetoothProfile.A2DP, proxy) }
+        }
+        a2dpProxy = null
         requireContext().contentResolver.unregisterContentObserver(activeObserver)
     }
+
+    private data class OutputOption(val key: String, val label: String)
 
     private fun refresh() {
         if (!isAdded) return
@@ -168,14 +215,14 @@ class PickedDualSpeaker : SettingsPreferenceFragment() {
         prefGainA.title = getString(R.string.picked_dual_speaker_gain_a_role, roleA)
         prefGainB.title = getString(R.string.picked_dual_speaker_gain_b_role, roleB)
 
-        val outputs = eligibleOutputs()
-        val entries = ArrayList<CharSequence>(outputs.size + 1)
-        val values = ArrayList<CharSequence>(outputs.size + 1)
+        val options = eligibleOptions()
+        val entries = ArrayList<CharSequence>(options.size + 1)
+        val values = ArrayList<CharSequence>(options.size + 1)
         entries.add(getString(R.string.picked_dual_speaker_auto))
         values.add("")
-        for (d in outputs) {
-            entries.add(formatDevice(d))
-            values.add(deviceKey(d))
+        for (opt in options) {
+            entries.add(opt.label)
+            values.add(opt.key)
         }
 
         val entryArr = entries.toTypedArray()
@@ -190,27 +237,44 @@ class PickedDualSpeaker : SettingsPreferenceFragment() {
         prefDevA.value = if (values.contains(keyA)) keyA else ""
         prefDevB.value = if (values.contains(keyB)) keyB else ""
 
-        prefDevA.summary = labelForKey(outputs, keyA)
-        prefDevB.summary = labelForKey(outputs, keyB)
+        prefDevA.summary = labelForKey(options, keyA)
+        prefDevB.summary = labelForKey(options, keyB)
 
         prefStatus.summary = when {
             !enabled -> getString(R.string.picked_dual_speaker_status_off)
-            outputs.size < 2 -> getString(R.string.picked_dual_speaker_status_need_two)
+            options.size < 2 -> getString(R.string.picked_dual_speaker_status_need_two)
             active -> getString(R.string.picked_dual_speaker_status_active, roleA, roleB)
             else -> getString(R.string.picked_dual_speaker_status_waiting)
         }
     }
 
-    private fun labelForKey(outputs: List<AudioDeviceInfo>, key: String): String {
+    private fun labelForKey(options: List<OutputOption>, key: String): String {
         if (key.isEmpty()) return getString(R.string.picked_dual_speaker_auto)
-        val match = outputs.firstOrNull { deviceKey(it) == key }
-        return if (match != null) formatDevice(match)
-        else getString(R.string.picked_dual_speaker_disconnected)
+        return options.firstOrNull { it.key == key }?.label
+            ?: getString(R.string.picked_dual_speaker_disconnected)
     }
 
-    private fun eligibleOutputs(): List<AudioDeviceInfo> =
-        audioManager.getDevices(AudioManager.GET_DEVICES_OUTPUTS).filter { d ->
-            d.isSink && when (d.type) {
+    private fun eligibleOptions(): List<OutputOption> {
+        val result = ArrayList<OutputOption>()
+        val btList: List<BluetoothDevice> = runCatching {
+            a2dpProxy?.connectedDevices.orEmpty()
+        }.getOrDefault(emptyList())
+        val hasBtList = btList.isNotEmpty()
+        val btTypeLabel = getString(R.string.picked_dual_speaker_type_bt)
+
+        if (hasBtList) {
+            for (bt in btList) {
+                val addr = bt.address ?: continue
+                val name = runCatching { bt.alias ?: bt.name }.getOrNull()?.trim().orEmpty()
+                val label = if (name.isNotEmpty()) "$name ($btTypeLabel)" else "$addr ($btTypeLabel)"
+                result.add(OutputOption("$BT_A2DP_PREFIX$addr", label))
+            }
+        }
+
+        for (d in audioManager.getDevices(AudioManager.GET_DEVICES_OUTPUTS)) {
+            if (!d.isSink) continue
+            if (hasBtList && d.type == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP) continue
+            val eligible = when (d.type) {
                 AudioDeviceInfo.TYPE_BUILTIN_SPEAKER,
                 AudioDeviceInfo.TYPE_BLUETOOTH_A2DP,
                 AudioDeviceInfo.TYPE_BLE_SPEAKER,
@@ -228,7 +292,12 @@ class PickedDualSpeaker : SettingsPreferenceFragment() {
                 AudioDeviceInfo.TYPE_HDMI_EARC -> true
                 else -> false
             }
+            if (eligible) {
+                result.add(OutputOption(deviceKey(d), formatDevice(d)))
+            }
         }
+        return result
+    }
 
     private fun deviceKey(d: AudioDeviceInfo): String =
         "${d.type}:${d.address ?: ""}"
@@ -283,5 +352,6 @@ class PickedDualSpeaker : SettingsPreferenceFragment() {
         private const val KEY_DEV_A = "picked_dual_speaker_dev_a"
         private const val KEY_DEV_B = "picked_dual_speaker_dev_b"
         private const val KEY_SWAP = "picked_dual_speaker_swap"
+        private const val BT_A2DP_PREFIX = "bt_a2dp:"
     }
 }
