@@ -577,6 +577,13 @@
             android:summary="@string/picked_app_audio_summary"
             android:fragment="com.miku.exsettings.fragments.PickedAppAudio" />
 
+        <!-- [Miku-Picked UI] Dual speaker stereo / subwoofer + mid-high (system_server PickedDualSpeaker) -->
+        <Preference
+            android:key="picked_dual_speaker"
+            android:title="@string/picked_dual_speaker_title"
+            android:summary="@string/picked_dual_speaker_summary"
+            android:fragment="com.miku.exsettings.fragments.PickedDualSpeaker" />
+
         <!-- [Evolution X] Volume dialog haptics -->
         <com.miku.settings.preferences.SecureSettingSwitchPreference
             android:key="volume_dialog_haptic_feedback"

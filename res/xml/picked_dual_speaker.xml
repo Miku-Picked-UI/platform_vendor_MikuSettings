@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Miku-Picked UI ; SPDX-License-Identifier: Apache-2.0 -->
+<!-- Settings.System picked_dual_speaker_* (frameworks/base PickedDualSpeaker) -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
+    android:title="@string/picked_dual_speaker_title">
+
+    <SwitchPreferenceCompat
+        android:key="picked_dual_speaker_enabled"
+        android:title="@string/picked_dual_speaker_enabled_title"
+        android:summary="@string/picked_dual_speaker_enabled_summary"
+        android:persistent="false" />
+
+    <Preference
+        android:key="picked_dual_speaker_status"
+        android:title="@string/picked_dual_speaker_status_title"
+        android:selectable="false"
+        android:persistent="false" />
+
+    <PreferenceCategory android:title="@string/picked_dual_speaker_cat_routing">
+        <ListPreference
+            android:key="picked_dual_speaker_mode"
+            android:title="@string/picked_dual_speaker_mode_title"
+            android:summary="%s"
+            android:entries="@array/picked_dual_speaker_mode_entries"
+            android:entryValues="@array/picked_dual_speaker_mode_values"
+            android:dependency="picked_dual_speaker_enabled"
+            android:persistent="false" />
+
+        <ListPreference
+            android:key="picked_dual_speaker_dev_a"
+            android:title="@string/picked_dual_speaker_dev_a_title"
+            android:dependency="picked_dual_speaker_enabled"
+            android:persistent="false" />
+
+        <ListPreference
+            android:key="picked_dual_speaker_dev_b"
+            android:title="@string/picked_dual_speaker_dev_b_title"
+            android:dependency="picked_dual_speaker_enabled"
+            android:persistent="false" />
+
+        <SwitchPreferenceCompat
+            android:key="picked_dual_speaker_swap"
+            android:title="@string/picked_dual_speaker_swap_title"
+            android:summary="@string/picked_dual_speaker_swap_summary"
+            android:dependency="picked_dual_speaker_enabled"
+            android:persistent="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/picked_dual_speaker_cat_tuning">
+        <com.miku.exsettings.preferences.CustomSystemSeekBarPreference
+            android:key="picked_dual_speaker_crossover_hz"
+            android:title="@string/picked_dual_speaker_crossover_title"
+            android:summary="@string/picked_dual_speaker_crossover_summary"
+            settings:min="60"
+            android:max="250"
+            settings:interval="5"
+            android:defaultValue="100"
+            settings:units=" Hz"
+            settings:continuousUpdates="true"
+            android:dependency="picked_dual_speaker_enabled" />
+
+        <com.miku.exsettings.preferences.CustomSystemSeekBarPreference
+            android:key="picked_dual_speaker_gain_a"
+            android:title="@string/picked_dual_speaker_gain_a_title"
+            android:summary="@string/picked_dual_speaker_gain_summary"
+            settings:min="-18"
+            android:max="6"
+            settings:interval="1"
+            android:defaultValue="0"
+            settings:units=" dB"
+            settings:showSign="true"
+            settings:continuousUpdates="true"
+            android:dependency="picked_dual_speaker_enabled" />
+
+        <com.miku.exsettings.preferences.CustomSystemSeekBarPreference
+            android:key="picked_dual_speaker_gain_b"
+            android:title="@string/picked_dual_speaker_gain_b_title"
+            android:summary="@string/picked_dual_speaker_gain_summary"
+            settings:min="-18"
+            android:max="6"
+            settings:interval="1"
+            android:defaultValue="0"
+            settings:units=" dB"
+            settings:showSign="true"
+            settings:continuousUpdates="true"
+            android:dependency="picked_dual_speaker_enabled" />
+
+        <com.miku.exsettings.preferences.CustomSystemSeekBarPreference
+            android:key="picked_dual_speaker_delay_ms"
+            android:title="@string/picked_dual_speaker_delay_title"
+            android:summary="@string/picked_dual_speaker_delay_summary"
+            settings:min="-300"
+            android:max="300"
+            settings:interval="5"
+            android:defaultValue="0"
+            settings:units=" ms"
+            settings:showSign="true"
+            settings:continuousUpdates="true"
+            android:dependency="picked_dual_speaker_enabled" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/picked_dual_speaker_cat_effects">
+        <Preference
+            android:key="picked_dual_speaker_axionfx"
+            android:title="@string/picked_dual_speaker_axionfx_title"
+            android:summary="@string/picked_dual_speaker_axionfx_summary"
+            android:persistent="false" />
+    </PreferenceCategory>
+
+    <Preference
+        android:key="picked_dual_speaker_footer"
+        android:summary="@string/picked_dual_speaker_footer"
+        android:selectable="false"
+        android:persistent="false" />
+</PreferenceScreen>
