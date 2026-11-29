@@ -631,6 +631,7 @@
     <string name="picked_dual_speaker_mode_title">Configuration</string>
     <string name="picked_dual_speaker_mode_stereo">Stereo (Left / Right)</string>
     <string name="picked_dual_speaker_mode_subwoofer">Subwoofer + Mid-High (2.1 crossover)</string>
+    <string name="picked_dual_speaker_mode_mirror">Dual Stereo (Full stereo on both)</string>
     <string name="picked_dual_speaker_dev_a_title">Speaker A</string>
     <string name="picked_dual_speaker_dev_b_title">Speaker B</string>
     <string name="picked_dual_speaker_dev_a_role">Speaker A (%1$s)</string>
@@ -639,6 +640,7 @@
     <string name="picked_dual_speaker_role_right">Right</string>
     <string name="picked_dual_speaker_role_sub">Subwoofer</string>
     <string name="picked_dual_speaker_role_midhigh">Mid-High</string>
+    <string name="picked_dual_speaker_role_stereo">Stereo</string>
     <string name="picked_dual_speaker_swap_title">Swap roles</string>
     <string name="picked_dual_speaker_swap_summary">Flip Left/Right or Subwoofer/Mid-High between Speaker A and Speaker B</string>
     <string name="picked_dual_speaker_auto">Automatic</string>

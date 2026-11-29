@@ -206,11 +206,13 @@ class PickedDualSpeaker : SettingsPreferenceFragment() {
         val active = get(KEY_ACTIVE) == "1"
         val mode = get(KEY_MODE) ?: "0"
         val isSubMode = mode == "1"
+        val isMirrorMode = mode == "2"
         val swap = get(KEY_SWAP) == "1"
 
         prefEnabled.isChecked = enabled
         prefMode.value = mode
         prefSwap.isChecked = swap
+        prefSwap.isEnabled = enabled && !isMirrorMode
         val autoDelay = get(KEY_AUTO_DELAY) == "1"
         prefAutoDelay.isChecked = autoDelay
         val autoDelayMs = get(KEY_AUTO_DELAY_MS)?.toIntOrNull() ?: 0
@@ -228,12 +230,14 @@ class PickedDualSpeaker : SettingsPreferenceFragment() {
         prefCrossover.isEnabled = enabled && isSubMode
 
         val roleA = when {
+            isMirrorMode -> getString(R.string.picked_dual_speaker_role_stereo)
             isSubMode && !swap -> getString(R.string.picked_dual_speaker_role_sub)
             isSubMode && swap -> getString(R.string.picked_dual_speaker_role_midhigh)
             !isSubMode && !swap -> getString(R.string.picked_dual_speaker_role_left)
             else -> getString(R.string.picked_dual_speaker_role_right)
         }
         val roleB = when {
+            isMirrorMode -> getString(R.string.picked_dual_speaker_role_stereo)
             isSubMode && !swap -> getString(R.string.picked_dual_speaker_role_midhigh)
             isSubMode && swap -> getString(R.string.picked_dual_speaker_role_sub)
             !isSubMode && !swap -> getString(R.string.picked_dual_speaker_role_right)
