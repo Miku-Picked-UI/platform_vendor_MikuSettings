@@ -651,8 +651,12 @@
     <string name="picked_dual_speaker_gain_a_role">Speaker A (%1$s) gain</string>
     <string name="picked_dual_speaker_gain_b_role">Speaker B (%1$s) gain</string>
     <string name="picked_dual_speaker_gain_summary">Trim output level with soft-clip safety limiting</string>
+    <string name="picked_dual_speaker_auto_delay_title">Auto delay sync</string>
+    <string name="picked_dual_speaker_auto_delay_summary">Calculate delay sync automatically from Bluetooth\'s reported latency</string>
+    <string name="picked_dual_speaker_auto_delay_active">Using Bluetooth reported delay (%1$s ms)</string>
     <string name="picked_dual_speaker_delay_title">Delay sync offset</string>
     <string name="picked_dual_speaker_delay_summary">Negative delays Speaker A, positive delays Speaker B (align Bluetooth with wired/phone speaker)</string>
+    <string name="picked_dual_speaker_delay_trim_summary">Fine-tune trim added on top of Auto delay sync (negative delays Speaker A, positive delays Speaker B)</string>
     <string name="picked_dual_speaker_cat_effects">Audio effects</string>
     <string name="picked_dual_speaker_axionfx_title">Open AxionFx</string>
     <string name="picked_dual_speaker_axionfx_summary">AxionFx processes the master signal before the dual-speaker split</string>

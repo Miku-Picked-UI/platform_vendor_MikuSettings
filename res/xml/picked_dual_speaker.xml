@@ -86,6 +86,13 @@
             settings:continuousUpdates="true"
             android:dependency="picked_dual_speaker_enabled" />
 
+        <SwitchPreferenceCompat
+            android:key="picked_dual_speaker_auto_delay"
+            android:title="@string/picked_dual_speaker_auto_delay_title"
+            android:summary="@string/picked_dual_speaker_auto_delay_summary"
+            android:dependency="picked_dual_speaker_enabled"
+            android:persistent="false" />
+
         <com.miku.exsettings.preferences.CustomSystemSeekBarPreference
             android:key="picked_dual_speaker_delay_ms"
             android:title="@string/picked_dual_speaker_delay_title"

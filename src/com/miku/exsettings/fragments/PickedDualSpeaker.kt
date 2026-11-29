@@ -49,9 +49,11 @@ class PickedDualSpeaker : SettingsPreferenceFragment() {
     private lateinit var prefDevA: ListPreference
     private lateinit var prefDevB: ListPreference
     private lateinit var prefSwap: TwoStatePreference
+    private lateinit var prefAutoDelay: TwoStatePreference
     private lateinit var prefCrossover: Preference
     private lateinit var prefGainA: Preference
     private lateinit var prefGainB: Preference
+    private lateinit var prefDelay: Preference
     private lateinit var prefAxionFx: Preference
 
     private val deviceCallback = object : AudioDeviceCallback() {
@@ -96,9 +98,11 @@ class PickedDualSpeaker : SettingsPreferenceFragment() {
         prefDevA = findPreference(KEY_DEV_A)!!
         prefDevB = findPreference(KEY_DEV_B)!!
         prefSwap = findPreference(KEY_SWAP)!!
+        prefAutoDelay = findPreference(KEY_AUTO_DELAY)!!
         prefCrossover = findPreference("picked_dual_speaker_crossover_hz")!!
         prefGainA = findPreference("picked_dual_speaker_gain_a")!!
         prefGainB = findPreference("picked_dual_speaker_gain_b")!!
+        prefDelay = findPreference("picked_dual_speaker_delay_ms")!!
         prefAxionFx = findPreference("picked_dual_speaker_axionfx")!!
 
         prefEnabled.setOnPreferenceChangeListener { _, v ->
@@ -139,6 +143,12 @@ class PickedDualSpeaker : SettingsPreferenceFragment() {
             true
         }
 
+        prefAutoDelay.setOnPreferenceChangeListener { _, v ->
+            put(KEY_AUTO_DELAY, if (v as Boolean) "1" else "0")
+            mainHandler.post { refresh() }
+            true
+        }
+
         prefAxionFx.setOnPreferenceClickListener {
             val intent = Intent().apply {
                 component = ComponentName(
@@ -164,6 +174,12 @@ class PickedDualSpeaker : SettingsPreferenceFragment() {
         requireContext().registerReceiver(btReceiver, filter)
         requireContext().contentResolver.registerContentObserver(
             Settings.System.getUriFor(KEY_ACTIVE),
+            false,
+            activeObserver,
+            UserHandle.myUserId()
+        )
+        requireContext().contentResolver.registerContentObserver(
+            Settings.System.getUriFor(KEY_AUTO_DELAY_MS),
             false,
             activeObserver,
             UserHandle.myUserId()
@@ -195,6 +211,20 @@ class PickedDualSpeaker : SettingsPreferenceFragment() {
         prefEnabled.isChecked = enabled
         prefMode.value = mode
         prefSwap.isChecked = swap
+        val autoDelay = get(KEY_AUTO_DELAY) == "1"
+        prefAutoDelay.isChecked = autoDelay
+        val autoDelayMs = get(KEY_AUTO_DELAY_MS)?.toIntOrNull() ?: 0
+        prefAutoDelay.summary = if (autoDelay && active) {
+            val signed = if (autoDelayMs > 0) "+$autoDelayMs" else "$autoDelayMs"
+            getString(R.string.picked_dual_speaker_auto_delay_active, signed)
+        } else {
+            getString(R.string.picked_dual_speaker_auto_delay_summary)
+        }
+        prefDelay.summary = if (autoDelay) {
+            getString(R.string.picked_dual_speaker_delay_trim_summary)
+        } else {
+            getString(R.string.picked_dual_speaker_delay_summary)
+        }
         prefCrossover.isEnabled = enabled && isSubMode
 
         val roleA = when {
@@ -352,6 +382,8 @@ class PickedDualSpeaker : SettingsPreferenceFragment() {
         private const val KEY_DEV_A = "picked_dual_speaker_dev_a"
         private const val KEY_DEV_B = "picked_dual_speaker_dev_b"
         private const val KEY_SWAP = "picked_dual_speaker_swap"
+        private const val KEY_AUTO_DELAY = "picked_dual_speaker_auto_delay"
+        private const val KEY_AUTO_DELAY_MS = "picked_dual_speaker_auto_delay_ms"
         private const val BT_A2DP_PREFIX = "bt_a2dp:"
     }
 }
