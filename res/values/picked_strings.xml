@@ -710,4 +710,24 @@
     <string name="picked_search_pill_lang_auto">Phone\'s language</string>
     <string name="picked_search_pill_reset_title">Reset height</string>
     <string name="picked_search_pill_reset_summary">Restore the default vertical position</string>
+
+    <!-- [Miku-Picked UI / iOneUi] iOS App Motion -->
+    <string name="picked_ios_app_motion_title">iOS app open &amp; close motion</string>
+    <string name="picked_ios_app_motion_page_summary">iOneUi ba31k iOS 27 and CPI Genie spring transitions with droplet corners and arc trajectory</string>
+    <string name="picked_ios_app_motion_engine_title">Motion engine</string>
+    <string name="picked_ios_app_motion_engine_off">Off (use ColorOS / stock)</string>
+    <string name="picked_ios_app_motion_engine_ios27">iOS 27 (ba31k spring)</string>
+    <string name="picked_ios_app_motion_engine_cpi">CPI Genie (critically damped)</string>
+    <string name="picked_ios_app_motion_tuning_title">Spring &amp; geometry</string>
+    <string name="picked_ios_app_open_speed_title">Open speed</string>
+    <string name="picked_ios_app_close_speed_title">Close speed</string>
+    <string name="picked_ios_app_damping_title">Spring damping</string>
+    <string name="picked_ios_app_damping_summary">Lower values add subtle iOS bounce on open and close (iOS 27 engine)</string>
+    <string name="picked_ios_app_droplet_title">Droplet corner morph</string>
+    <string name="picked_ios_app_droplet_summary">Inflate window corners into a liquid capsule near the icon</string>
+    <string name="picked_ios_app_arc_title">Curved arc trajectory</string>
+    <string name="picked_ios_app_arc_summary">Launch windows along a natural curved arc instead of a straight line</string>
+    <string name="picked_ios_app_motion_reset_title">Reset motion settings</string>
+    <string name="picked_ios_app_motion_reset_summary">Restore default speeds, damping, droplet and arc settings</string>
+    <string name="picked_ios_app_motion_footer">Based on iOneUi by Orvex Studio (t.me/Orvex_Studio), CPI-Kostubet-Edition and ba31k, licensed under GPL-3.0.</string>
 </resources>

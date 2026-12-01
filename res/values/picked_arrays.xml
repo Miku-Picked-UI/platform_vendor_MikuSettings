@@ -488,4 +488,16 @@
         <item>zh-Hans</item>
         <item>zh-Hant</item>
     </string-array>
+
+    <!-- [Miku-Picked UI / iOneUi] iOS App Motion engine -->
+    <string-array name="picked_ios_app_motion_entries" translatable="false">
+        <item>@string/picked_ios_app_motion_engine_off</item>
+        <item>@string/picked_ios_app_motion_engine_ios27</item>
+        <item>@string/picked_ios_app_motion_engine_cpi</item>
+    </string-array>
+    <string-array name="picked_ios_app_motion_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
 </resources>

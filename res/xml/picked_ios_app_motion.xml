@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Miku-Picked UI ; SPDX-License-Identifier: Apache-2.0 -->
+<!-- Based on iOneUi by Orvex Studio (https://t.me/Orvex_Studio), GPL-3.0. -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
+    android:title="@string/picked_ios_app_motion_title">
+
+    <com.miku.settings.preferences.SecureSettingListPreference
+        android:key="picked_ios_app_motion"
+        android:title="@string/picked_ios_app_motion_engine_title"
+        android:summary="%s"
+        android:entries="@array/picked_ios_app_motion_entries"
+        android:entryValues="@array/picked_ios_app_motion_values"
+        android:defaultValue="0" />
+
+    <PreferenceCategory
+        android:key="picked_ios_app_motion_cat_tuning"
+        android:title="@string/picked_ios_app_motion_tuning_title">
+
+        <com.miku.exsettings.preferences.CustomSecureSeekBarPreference
+            android:key="picked_ios_app_open_speed"
+            android:title="@string/picked_ios_app_open_speed_title"
+            settings:min="50"
+            android:max="200"
+            settings:interval="5"
+            android:defaultValue="100"
+            settings:units="%" />
+
+        <com.miku.exsettings.preferences.CustomSecureSeekBarPreference
+            android:key="picked_ios_app_close_speed"
+            android:title="@string/picked_ios_app_close_speed_title"
+            settings:min="50"
+            android:max="200"
+            settings:interval="5"
+            android:defaultValue="100"
+            settings:units="%" />
+
+        <com.miku.exsettings.preferences.CustomSecureSeekBarPreference
+            android:key="picked_ios_app_damping"
+            android:title="@string/picked_ios_app_damping_title"
+            android:summary="@string/picked_ios_app_damping_summary"
+            settings:min="50"
+            android:max="120"
+            settings:interval="2"
+            android:defaultValue="88"
+            settings:units="%" />
+
+        <com.miku.settings.preferences.SecureSettingSwitchPreference
+            android:key="picked_ios_app_droplet"
+            android:title="@string/picked_ios_app_droplet_title"
+            android:summary="@string/picked_ios_app_droplet_summary"
+            android:defaultValue="true" />
+
+        <com.miku.settings.preferences.SecureSettingSwitchPreference
+            android:key="picked_ios_app_arc"
+            android:title="@string/picked_ios_app_arc_title"
+            android:summary="@string/picked_ios_app_arc_summary"
+            android:defaultValue="true" />
+
+        <Preference
+            android:key="picked_ios_app_motion_reset"
+            android:title="@string/picked_ios_app_motion_reset_title"
+            android:summary="@string/picked_ios_app_motion_reset_summary"
+            android:persistent="false" />
+    </PreferenceCategory>
+
+    <com.android.settingslib.widget.FooterPreference
+        android:key="picked_ios_app_motion_footer"
+        android:title="@string/picked_ios_app_motion_footer"
+        android:selectable="false" />
+</PreferenceScreen>

@@ -251,6 +251,14 @@
             android:summary="@string/picked_cos_app_motion_summary"
             android:defaultValue="true" />
 
+        <!-- [iOneUi] iOS 27 (ba31k) & CPI Genie app open / close spring motion
+             (Settings.Secure picked_ios_app_*, read live by Launcher3 IosAppMotion) -->
+        <Preference
+            android:key="picked_ios_app_motion_page"
+            android:title="@string/picked_ios_app_motion_title"
+            android:summary="@string/picked_ios_app_motion_page_summary"
+            android:fragment="com.miku.exsettings.fragments.PickedIosAppMotion" />
+
         <!-- [Miku-Picked UI] Water back arrow: the back gesture bubble wobbles like water
              (Settings.Secure picked_back_water + tunables, read by SystemUI BackPanel on each
              swipe; page PickedBackWater) -->
