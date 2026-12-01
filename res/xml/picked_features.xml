@@ -260,6 +260,22 @@
             android:summary="@string/picked_back_water_page_summary"
             android:fragment="com.miku.exsettings.fragments.PickedBackWater" />
 
+        <!-- [Miku-Picked UI] Bezel Pop: iOS 26 hardware button edge bulge overlay
+             (Settings.Secure picked_bezel_pop*, read by SystemUI BezelPopController) -->
+        <Preference
+            android:key="picked_bezel_pop_page"
+            android:title="@string/picked_bezel_pop_title"
+            android:summary="@string/picked_bezel_pop_page_summary"
+            android:fragment="com.miku.exsettings.fragments.PickedBezelPop" />
+
+        <!-- [Miku-Picked UI] Search Pill: iOS 26 search pill above the home screen dock
+             (Settings.Secure picked_search_pill*, read by Launcher3 SearchPillController) -->
+        <Preference
+            android:key="picked_search_pill_page"
+            android:title="@string/picked_search_pill_title"
+            android:summary="@string/picked_search_pill_page_summary"
+            android:fragment="com.miku.exsettings.fragments.PickedSearchPill" />
+
         <!-- [Miku-Picked UI] Shade blur strength (Settings.System picked_shade_blur, %) -->
         <com.miku.exsettings.preferences.CustomSystemSeekBarPreference
             android:key="picked_shade_blur"

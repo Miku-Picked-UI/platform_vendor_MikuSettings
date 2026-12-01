@@ -670,4 +670,44 @@
     <string name="picked_dual_speaker_type_hdmi">HDMI</string>
     <string name="picked_dual_speaker_type_other">Audio device</string>
     <string name="picked_dual_speaker_footer">Works with any two connected outputs — including two Bluetooth speakers (via dual-stream SBC split), Phone speaker + Bluetooth, Bluetooth + USB, Phone speaker + USB, wired, or HDMI. Use the delay sync slider if the two speakers have different latencies.</string>
+
+    <!-- [Miku-Picked UI] Bezel Pop -->
+    <string name="picked_bezel_pop_title">Bezel Pop</string>
+    <string name="picked_bezel_pop_summary">Bulge the black screen bezel inward next to the volume and power buttons while pressed</string>
+    <string name="picked_bezel_pop_page_summary">iOS 26 bezel bulge animation next to physical volume and power buttons</string>
+    <string name="picked_bezel_pop_hide_panel_title">Hide volume panel</string>
+    <string name="picked_bezel_pop_hide_panel_summary">Keep the system volume panel hidden when pressing volume keys</string>
+    <string name="picked_bezel_pop_show_all_title">Show all buttons</string>
+    <string name="picked_bezel_pop_show_all_summary">Preview all enabled button bulges on the screen edge together</string>
+    <string name="picked_bezel_pop_volume_up">Volume Up</string>
+    <string name="picked_bezel_pop_volume_down">Volume Down</string>
+    <string name="picked_bezel_pop_side_key">Side Key</string>
+    <string name="picked_bezel_pop_button_on_title">Pop out at this button</string>
+    <string name="picked_bezel_pop_edge_title">Screen edge</string>
+    <string name="picked_bezel_pop_edge_left">Left edge</string>
+    <string name="picked_bezel_pop_edge_right">Right edge</string>
+    <string name="picked_bezel_pop_position_title">Position from the top</string>
+    <string name="picked_bezel_pop_length_title">Length</string>
+    <string name="picked_bezel_pop_motion_title">Shape &amp; motion</string>
+    <string name="picked_bezel_pop_depth_title">Pop-out depth</string>
+    <string name="picked_bezel_pop_round_title">Smooth transitions</string>
+    <string name="picked_bezel_pop_foot_title">Soft foot vs round top</string>
+    <string name="picked_bezel_pop_bounce_title">Bounce</string>
+    <string name="picked_bezel_pop_speed_title">Speed</string>
+    <string name="picked_bezel_pop_squeeze_title">Deeper while held</string>
+    <string name="picked_bezel_pop_linger_title">Stays after letting go</string>
+    <string name="picked_bezel_pop_reset_title">Reset all settings</string>
+    <string name="picked_bezel_pop_reset_summary">Restore default button positions, shape and spring physics</string>
+
+    <!-- [Miku-Picked UI] Search Pill -->
+    <string name="picked_search_pill_title">Search Pill</string>
+    <string name="picked_search_pill_summary">Show an iOS 26 style search pill above the dock in place of page dots; morphs into dots while swiping</string>
+    <string name="picked_search_pill_page_summary">iOS 26 search pill above the home screen dock</string>
+    <string name="picked_search_pill_place_title">Placement &amp; label</string>
+    <string name="picked_search_pill_offset_y_title">Height</string>
+    <string name="picked_search_pill_offset_y_summary">How high the search pill sits above the dock</string>
+    <string name="picked_search_pill_lang_title">Language</string>
+    <string name="picked_search_pill_lang_auto">Phone\'s language</string>
+    <string name="picked_search_pill_reset_title">Reset height</string>
+    <string name="picked_search_pill_reset_summary">Restore the default vertical position</string>
 </resources>

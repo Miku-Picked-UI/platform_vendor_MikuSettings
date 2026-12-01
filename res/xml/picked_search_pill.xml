@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Miku-Picked UI ; SPDX-License-Identifier: Apache-2.0 -->
+<!-- Search Pill: Settings.Secure picked_search_pill*, read by Launcher3 SearchPillController. -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
+    android:title="@string/picked_search_pill_title">
+
+    <com.miku.settings.preferences.SecureSettingSwitchPreference
+        android:key="picked_search_pill"
+        android:title="@string/picked_search_pill_title"
+        android:summary="@string/picked_search_pill_summary"
+        android:defaultValue="false" />
+
+    <PreferenceCategory
+        android:key="picked_search_pill_cat_place"
+        android:title="@string/picked_search_pill_place_title">
+
+        <com.miku.exsettings.preferences.CustomSecureSeekBarPreference
+            android:key="picked_search_pill_offset_y"
+            android:title="@string/picked_search_pill_offset_y_title"
+            android:summary="@string/picked_search_pill_offset_y_summary"
+            settings:min="-300"
+            android:max="300"
+            android:defaultValue="0"
+            settings:units=" dp"
+            android:dependency="picked_search_pill" />
+
+        <com.miku.settings.preferences.SecureSettingListPreference
+            android:key="picked_search_pill_lang"
+            android:title="@string/picked_search_pill_lang_title"
+            android:summary="%s"
+            android:entries="@array/picked_search_pill_lang_entries"
+            android:entryValues="@array/picked_search_pill_lang_values"
+            android:defaultValue=""
+            android:dependency="picked_search_pill" />
+
+        <Preference
+            android:key="picked_search_pill_reset"
+            android:title="@string/picked_search_pill_reset_title"
+            android:summary="@string/picked_search_pill_reset_summary"
+            android:persistent="false"
+            android:dependency="picked_search_pill" />
+    </PreferenceCategory>
+</PreferenceScreen>

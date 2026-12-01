@@ -422,4 +422,70 @@
         <item>1</item>
         <item>2</item>
     </string-array>
+
+    <!-- [Miku-Picked UI] Bezel Pop screen edge -->
+    <string-array name="picked_bezel_pop_edge_entries" translatable="false">
+        <item>@string/picked_bezel_pop_edge_left</item>
+        <item>@string/picked_bezel_pop_edge_right</item>
+    </string-array>
+    <string-array name="picked_bezel_pop_edge_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+
+    <!-- [Miku-Picked UI] Search Pill label language -->
+    <string-array name="picked_search_pill_lang_entries" translatable="false">
+        <item>@string/picked_search_pill_lang_auto</item>
+        <item>English · Search</item>
+        <item>Русский · Поиск</item>
+        <item>Українська · Пошук</item>
+        <item>Беларуская · Пошук</item>
+        <item>Қазақ тілі · Іздеу</item>
+        <item>Français · Rechercher</item>
+        <item>Deutsch · Suchen</item>
+        <item>Español · Buscar</item>
+        <item>Português (Brasil) · Buscar</item>
+        <item>Português (Portugal) · Pesquisar</item>
+        <item>Italiano · Cerca</item>
+        <item>Nederlands · Zoek</item>
+        <item>Polski · Szukaj</item>
+        <item>Čeština · Hledat</item>
+        <item>Türkçe · Ara</item>
+        <item>Bahasa Indonesia · Cari</item>
+        <item>Bahasa Melayu · Cari</item>
+        <item>Tiếng Việt · Tìm kiếm</item>
+        <item>العربية · بحث</item>
+        <item>עברית · חיפוש</item>
+        <item>日本語 · 検索</item>
+        <item>한국어 · 검색</item>
+        <item>简体中文 · 搜索</item>
+        <item>繁體中文 · 搜尋</item>
+    </string-array>
+    <string-array name="picked_search_pill_lang_values" translatable="false">
+        <item></item>
+        <item>en</item>
+        <item>ru</item>
+        <item>uk</item>
+        <item>be</item>
+        <item>kk</item>
+        <item>fr</item>
+        <item>de</item>
+        <item>es</item>
+        <item>pt-BR</item>
+        <item>pt-PT</item>
+        <item>it</item>
+        <item>nl</item>
+        <item>pl</item>
+        <item>cs</item>
+        <item>tr</item>
+        <item>id</item>
+        <item>ms</item>
+        <item>vi</item>
+        <item>ar</item>
+        <item>he</item>
+        <item>ja</item>
+        <item>ko</item>
+        <item>zh-Hans</item>
+        <item>zh-Hant</item>
+    </string-array>
 </resources>

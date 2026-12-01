@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Miku-Picked UI ; SPDX-License-Identifier: Apache-2.0 -->
+<!-- Bezel Pop: Settings.Secure picked_bezel_pop*, read by SystemUI BezelPopController and
+     PhoneWindowManager PickedBezelPop. -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
+    android:title="@string/picked_bezel_pop_title">
+
+    <com.miku.settings.preferences.SecureSettingSwitchPreference
+        android:key="picked_bezel_pop"
+        android:title="@string/picked_bezel_pop_title"
+        android:summary="@string/picked_bezel_pop_summary"
+        android:defaultValue="false" />
+
+    <com.miku.settings.preferences.SecureSettingSwitchPreference
+        android:key="picked_bezel_pop_hide_panel"
+        android:title="@string/picked_bezel_pop_hide_panel_title"
+        android:summary="@string/picked_bezel_pop_hide_panel_summary"
+        android:defaultValue="true"
+        android:dependency="picked_bezel_pop" />
+
+    <Preference
+        android:key="picked_bezel_pop_show_all"
+        android:title="@string/picked_bezel_pop_show_all_title"
+        android:summary="@string/picked_bezel_pop_show_all_summary"
+        android:persistent="false"
+        android:dependency="picked_bezel_pop" />
+
+    <PreferenceCategory
+        android:key="picked_bezel_pop_cat_up"
+        android:title="@string/picked_bezel_pop_volume_up">
+
+        <com.miku.settings.preferences.SecureSettingSwitchPreference
+            android:key="picked_bezel_pop_up_on"
+            android:title="@string/picked_bezel_pop_button_on_title"
+            android:defaultValue="true"
+            android:dependency="picked_bezel_pop" />
+
+        <com.miku.settings.preferences.SecureSettingListPreference
+            android:key="picked_bezel_pop_up_edge"
+            android:title="@string/picked_bezel_pop_edge_title"
+            android:summary="%s"
+            android:entries="@array/picked_bezel_pop_edge_entries"
+            android:entryValues="@array/picked_bezel_pop_edge_values"
+            android:defaultValue="1"
+            android:dependency="picked_bezel_pop_up_on" />
+
+        <com.miku.exsettings.preferences.CustomSecureDecimalSeekBarPreference
+            android:key="picked_bezel_pop_up_pos"
+            android:title="@string/picked_bezel_pop_position_title"
+            settings:min="0"
+            android:max="1000"
+            settings:interval="5"
+            android:defaultValue="230"
+            settings:units="%"
+            android:dependency="picked_bezel_pop_up_on" />
+
+        <com.miku.exsettings.preferences.CustomSecureSeekBarPreference
+            android:key="picked_bezel_pop_up_len"
+            android:title="@string/picked_bezel_pop_length_title"
+            settings:min="20"
+            android:max="250"
+            android:defaultValue="56"
+            settings:units=" dp"
+            android:dependency="picked_bezel_pop_up_on" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="picked_bezel_pop_cat_down"
+        android:title="@string/picked_bezel_pop_volume_down">
+
+        <com.miku.settings.preferences.SecureSettingSwitchPreference
+            android:key="picked_bezel_pop_down_on"
+            android:title="@string/picked_bezel_pop_button_on_title"
+            android:defaultValue="true"
+            android:dependency="picked_bezel_pop" />
+
+        <com.miku.settings.preferences.SecureSettingListPreference
+            android:key="picked_bezel_pop_down_edge"
+            android:title="@string/picked_bezel_pop_edge_title"
+            android:summary="%s"
+            android:entries="@array/picked_bezel_pop_edge_entries"
+            android:entryValues="@array/picked_bezel_pop_edge_values"
+            android:defaultValue="1"
+            android:dependency="picked_bezel_pop_down_on" />
+
+        <com.miku.exsettings.preferences.CustomSecureDecimalSeekBarPreference
+            android:key="picked_bezel_pop_down_pos"
+            android:title="@string/picked_bezel_pop_position_title"
+            settings:min="0"
+            android:max="1000"
+            settings:interval="5"
+            android:defaultValue="330"
+            settings:units="%"
+            android:dependency="picked_bezel_pop_down_on" />
+
+        <com.miku.exsettings.preferences.CustomSecureSeekBarPreference
+            android:key="picked_bezel_pop_down_len"
+            android:title="@string/picked_bezel_pop_length_title"
+            settings:min="20"
+            android:max="250"
+            android:defaultValue="56"
+            settings:units=" dp"
+            android:dependency="picked_bezel_pop_down_on" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="picked_bezel_pop_cat_side"
+        android:title="@string/picked_bezel_pop_side_key">
+
+        <com.miku.settings.preferences.SecureSettingSwitchPreference
+            android:key="picked_bezel_pop_side_on"
+            android:title="@string/picked_bezel_pop_button_on_title"
+            android:defaultValue="true"
+            android:dependency="picked_bezel_pop" />
+
+        <com.miku.settings.preferences.SecureSettingListPreference
+            android:key="picked_bezel_pop_side_edge"
+            android:title="@string/picked_bezel_pop_edge_title"
+            android:summary="%s"
+            android:entries="@array/picked_bezel_pop_edge_entries"
+            android:entryValues="@array/picked_bezel_pop_edge_values"
+            android:defaultValue="1"
+            android:dependency="picked_bezel_pop_side_on" />
+
+        <com.miku.exsettings.preferences.CustomSecureDecimalSeekBarPreference
+            android:key="picked_bezel_pop_side_pos"
+            android:title="@string/picked_bezel_pop_position_title"
+            settings:min="0"
+            android:max="1000"
+            settings:interval="5"
+            android:defaultValue="460"
+            settings:units="%"
+            android:dependency="picked_bezel_pop_side_on" />
+
+        <com.miku.exsettings.preferences.CustomSecureSeekBarPreference
+            android:key="picked_bezel_pop_side_len"
+            android:title="@string/picked_bezel_pop_length_title"
+            settings:min="20"
+            android:max="250"
+            android:defaultValue="80"
+            settings:units=" dp"
+            android:dependency="picked_bezel_pop_side_on" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="picked_bezel_pop_cat_motion"
+        android:title="@string/picked_bezel_pop_motion_title">
+
+        <com.miku.exsettings.preferences.CustomSecureSeekBarPreference
+            android:key="picked_bezel_pop_depth"
+            android:title="@string/picked_bezel_pop_depth_title"
+            settings:min="2"
+            android:max="24"
+            android:defaultValue="6"
+            settings:units=" dp"
+            android:dependency="picked_bezel_pop" />
+
+        <com.miku.exsettings.preferences.CustomSecureSeekBarPreference
+            android:key="picked_bezel_pop_round"
+            android:title="@string/picked_bezel_pop_round_title"
+            settings:min="0"
+            android:max="400"
+            settings:interval="5"
+            android:defaultValue="200"
+            settings:units="%"
+            android:dependency="picked_bezel_pop" />
+
+        <com.miku.exsettings.preferences.CustomSecureSeekBarPreference
+            android:key="picked_bezel_pop_foot"
+            android:title="@string/picked_bezel_pop_foot_title"
+            settings:min="0"
+            android:max="100"
+            android:defaultValue="50"
+            settings:units="%"
+            android:dependency="picked_bezel_pop" />
+
+        <com.miku.exsettings.preferences.CustomSecureSeekBarPreference
+            android:key="picked_bezel_pop_bounce"
+            android:title="@string/picked_bezel_pop_bounce_title"
+            settings:min="0"
+            android:max="100"
+            android:defaultValue="45"
+            settings:units="%"
+            android:dependency="picked_bezel_pop" />
+
+        <com.miku.exsettings.preferences.CustomSecureSeekBarPreference
+            android:key="picked_bezel_pop_speed"
+            android:title="@string/picked_bezel_pop_speed_title"
+            settings:min="30"
+            android:max="250"
+            settings:interval="5"
+            android:defaultValue="100"
+            settings:units="%"
+            android:dependency="picked_bezel_pop" />
+
+        <com.miku.exsettings.preferences.CustomSecureSeekBarPreference
+            android:key="picked_bezel_pop_squeeze"
+            android:title="@string/picked_bezel_pop_squeeze_title"
+            settings:min="0"
+            android:max="100"
+            android:defaultValue="30"
+            settings:units="%"
+            android:dependency="picked_bezel_pop" />
+
+        <com.miku.exsettings.preferences.CustomSecureSeekBarPreference
+            android:key="picked_bezel_pop_linger"
+            android:title="@string/picked_bezel_pop_linger_title"
+            settings:min="0"
+            android:max="1500"
+            settings:interval="10"
+            android:defaultValue="120"
+            settings:units=" ms"
+            android:dependency="picked_bezel_pop" />
+
+        <Preference
+            android:key="picked_bezel_pop_reset"
+            android:title="@string/picked_bezel_pop_reset_title"
+            android:summary="@string/picked_bezel_pop_reset_summary"
+            android:persistent="false"
+            android:dependency="picked_bezel_pop" />
+    </PreferenceCategory>
+</PreferenceScreen>
