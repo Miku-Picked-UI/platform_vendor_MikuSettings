@@ -236,6 +236,13 @@
             android:defaultValue="false"
             android:dependency="penguin_glass_tab_bars" />
 
+        <Preference
+            android:key="picked_glass_tab_apps"
+            android:title="@string/picked_glass_tab_apps_title"
+            android:summary="@string/picked_glass_tab_apps_summary"
+            android:dependency="penguin_glass_tab_bars"
+            android:fragment="com.miku.exsettings.fragments.PickedGlassTabApps" />
+
         <!-- [Miku-Picked UI] iOS 26 style glass buttons in apps (Settings.Secure picked_glass_buttons) -->
         <com.miku.settings.preferences.SecureSettingSwitchPreference
             android:key="picked_glass_buttons"

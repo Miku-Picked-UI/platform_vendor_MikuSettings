@@ -193,7 +193,16 @@
     <string name="picked_tether_lte_summary">Turn 5G off while the hotspot or USB tethering is on, so the phone runs cooler and uses less battery. Your preferred network type comes back when tethering stops</string>
     <string name="picked_glass_tab_bars_summary">Turn apps\' bottom navigation bars into a glass capsule with liquid motion (from PenguinOS). Reopen apps to apply</string>
     <string name="picked_glass_tab_bars_float_title">Float tab bars over the page</string>
-    <string name="picked_glass_tab_bars_float_summary">Let content scroll under the glass tab bar in apps built with Compose</string>
+    <string name="picked_glass_tab_bars_float_summary">Let content scroll behind the glass tab bar in supported View and Compose apps</string>
+    <string name="picked_glass_tab_apps_title">Per-app glass tab bars</string>
+    <string name="picked_glass_tab_apps_summary">Force-hook apps whose custom bottom bars don\'t match automatically, or exclude apps completely. Banking apps are skipped by default</string>
+    <string name="picked_glass_tab_app_mode_auto">Auto (default)</string>
+    <string name="picked_glass_tab_app_mode_force">Force hook (custom / unsupported apps)</string>
+    <string name="picked_glass_tab_app_mode_off">Off (excluded — untouched)</string>
+    <string name="picked_glass_tab_app_summary_auto">Auto</string>
+    <string name="picked_glass_tab_app_summary_force">Force-hooked</string>
+    <string name="picked_glass_tab_app_summary_off">Excluded</string>
+    <string name="picked_glass_tab_app_summary_protected">Off (banking protection)</string>
 
     <!-- Games -->
     <string name="picked_ls_widgets_title">Lockscreen widgets</string>
