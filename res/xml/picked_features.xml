@@ -250,6 +250,14 @@
             android:summary="@string/picked_glass_buttons_summary"
             android:defaultValue="false" />
 
+        <!-- [Miku-Picked UI / LiquidGboard] Liquid Glass & frosted keyboard for default Gboard
+             (Settings.Secure picked_frosted_keyboard, read live by framework LiquidKeyboard) -->
+        <com.miku.settings.preferences.SecureSettingSwitchPreference
+            android:key="picked_frosted_keyboard"
+            android:title="@string/picked_frosted_keyboard_title"
+            android:summary="@string/picked_frosted_keyboard_summary"
+            android:defaultValue="true" />
+
         <!-- [PenguinOS] ColorOS app open / close motion (Settings.Secure penguin_cos_app_motion,
              read by Launcher3) -->
         <com.miku.settings.preferences.SecureSettingSwitchPreference
