@@ -643,6 +643,65 @@
             android:title="@string/picked_notif_screen_on_title"
             android:summary="@string/picked_notif_screen_on_summary"
             android:defaultValue="true" />
+
+        <!-- [Miku-Picked UI] Fine-tune every vibration: ring, notification, media, alarm,
+             haptic feedback and hardware haptic feedback (Settings.System *_VIBRATION_INTENSITY,
+             0=off, 1=weak, 2=medium, 3=strong; 0 disables that vibration class) -->
+        <com.miku.exsettings.preferences.CustomSystemSeekBarPreference
+            android:key="ring_vibration_intensity"
+            android:title="@string/picked_vibration_ring_title"
+            android:summary="@string/picked_vibration_ring_summary"
+            settings:min="0"
+            android:max="3"
+            android:defaultValue="2" />
+
+        <com.miku.exsettings.preferences.CustomSystemSeekBarPreference
+            android:key="notification_vibration_intensity"
+            android:title="@string/picked_vibration_notification_title"
+            android:summary="@string/picked_vibration_notification_summary"
+            settings:min="0"
+            android:max="3"
+            android:defaultValue="2" />
+
+        <com.miku.exsettings.preferences.CustomSystemSeekBarPreference
+            android:key="media_vibration_intensity"
+            android:title="@string/picked_vibration_media_title"
+            android:summary="@string/picked_vibration_media_summary"
+            settings:min="0"
+            android:max="3"
+            android:defaultValue="2" />
+
+        <com.miku.exsettings.preferences.CustomSystemSeekBarPreference
+            android:key="alarm_vibration_intensity"
+            android:title="@string/picked_vibration_alarm_title"
+            android:summary="@string/picked_vibration_alarm_summary"
+            settings:min="0"
+            android:max="3"
+            android:defaultValue="2" />
+
+        <com.miku.exsettings.preferences.CustomSystemSeekBarPreference
+            android:key="haptic_feedback_intensity"
+            android:title="@string/picked_vibration_haptic_title"
+            android:summary="@string/picked_vibration_haptic_summary"
+            settings:min="0"
+            android:max="3"
+            android:defaultValue="2" />
+
+        <com.miku.exsettings.preferences.CustomSystemSeekBarPreference
+            android:key="hardware_haptic_feedback_intensity"
+            android:title="@string/picked_vibration_hardware_title"
+            android:summary="@string/picked_vibration_hardware_summary"
+            settings:min="0"
+            android:max="3"
+            android:defaultValue="2" />
+
+        <com.miku.exsettings.preferences.CustomSystemSeekBarPreference
+            android:key="gesture_input_vibration_intensity"
+            android:title="@string/picked_vibration_gesture_title"
+            android:summary="@string/picked_vibration_gesture_summary"
+            settings:min="0"
+            android:max="3"
+            android:defaultValue="2" />
     </PreferenceCategory>
 
     <PreferenceCategory

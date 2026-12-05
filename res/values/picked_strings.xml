@@ -554,6 +554,20 @@
     <string name="picked_less_boring_heads_up_summary">Only calls, alarms, the phone app and messaging apps pop up on screen. Other notifications still arrive in the shade.</string>
     <string name="picked_notif_screen_on_title">Notification sound with screen on</string>
     <string name="picked_notif_screen_on_summary">Play notification sounds and vibration while you are using the phone. Turn off to only hear them when the screen is off.</string>
+    <string name="picked_vibration_ring_title">Ring vibration</string>
+    <string name="picked_vibration_ring_summary">How loud the ringtone vibrates: off, weak, medium or strong. Applied by the system vibration service for ringing</string>
+    <string name="picked_vibration_notification_title">Notification vibration</string>
+    <string name="picked_vibration_notification_summary">How loud notifications vibrate: off, weak, medium or strong. Applied by the system vibration service</string>
+    <string name="picked_vibration_media_title">Media vibration</string>
+    <string name="picked_vibration_media_summary">How loud music, video and game vibrations vibrate: off, weak, medium or strong</string>
+    <string name="picked_vibration_alarm_title">Alarm vibration</string>
+    <string name="picked_vibration_alarm_summary">How loud alarms vibrate: off, weak, medium or strong</string>
+    <string name="picked_vibration_haptic_title">Haptic feedback</string>
+    <string name="picked_vibration_haptic_summary">How strong touch feedback (keyboard keys, haptics) vibrates: off, weak, medium or strong</string>
+    <string name="picked_vibration_hardware_title">Hardware haptic feedback</string>
+    <string name="picked_vibration_hardware_summary">How strong feedback from buttons and sensors vibrates: off, weak, medium or strong</string>
+    <string name="picked_vibration_gesture_title">Gesture input vibration</string>
+    <string name="picked_vibration_gesture_summary">How strong swipes, gestures and input motion vibrate: off, weak, medium or strong</string>
     <string name="picked_screenshot_sound_title">Screenshot sound</string>
     <string name="picked_screenshot_sound_summary">Play a sound when taking a screenshot (silent mode mutes it, vibrate mode gives a short buzz). Countries that require a shutter sound always get it.</string>
 
